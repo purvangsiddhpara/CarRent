@@ -1,0 +1,120 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 62.5%;
+  overflow-x: hidden;
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  /* margin: 2.5rem; */
+  /* z-index: 1000; */
+  height: 9.6rem;
+  padding: 0 4.8rem;
+  margin-bottom: 0 !important;
+}
+section {
+  background-color: rgba(255, 255, 255, 0.97);
+  box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.164);
+}
+.logo {
+  height: 15rem;
+}
+.main-nav-list {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 4.8rem;
+}
+
+.main-nav-link:link,
+.main-nav-link:visited {
+  display: inline-block;
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+  font-size: 1.8rem;
+  transition: all 0.3s;
+}
+
+.main-nav-link:hover,
+.main-nav-link:active {
+  color: #cf711f;
+}
+
+.main-nav-link.nav-cta:link,
+.main-nav-link.nav-cta:visited {
+  padding: 1.2rem 2.4rem;
+  border-radius: 9px;
+  color: #fff;
+  background-color: #e67e22;
+}
+
+.main-nav-link.nav-cta:hover,
+.main-nav-link.nav-cta:active {
+  background-color: #c39f7f;
+}
+.browse-select {
+  font-size: 1.8rem;
+  font-weight: 500;
+  color: #333;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  appearance: none;
+  font-family: inherit;
+  text-align: center;
+}
+.browse-select:hover {
+  color: #e67e22;
+}
+
+/* Add a small down arrow manually */
+.browse-select::after {
+  content: "▼";
+}
+.btn {
+  padding: 1.5rem;
+  border-radius: 1rem;
+  border: none;
+  font-size: 1.5rem;
+  transition: all 0.3s ease;
+  transform: translateY(0);
+  padding: 1.2rem 2.4rem;
+  text-decoration: none;
+}
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+}
+
+.sign {
+  border: 1px solid green;
+  color: green;
+  margin-right: -0.5rem;
+}
+
+.login {
+  background-color: rgba(0, 128, 0, 0.705);
+  color: white;
+  margin-left: 2rem;
+}
+.logout {
+  background-color: rgba(255, 0, 0, 0.775);
+  color: white;
+  margin-left: 2rem;
+}
+.login:hover {
+  background-color: green;
+}
+/* Group only the login + signup buttons */
+.btn-group {
+  display: flex;
+  align-items: center;
+  gap: 1rem; /* 👈 controls distance between the two buttons */
+}

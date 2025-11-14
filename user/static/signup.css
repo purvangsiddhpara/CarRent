@@ -1,0 +1,171 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html {
+  font-size: 62.5%;
+}
+main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* min-height: 100vh; */
+  font-family: Arial, Helvetica, sans-serif;
+}
+.parent__div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  width: 100%;
+  background-color: aliceblue;
+  margin: 7rem 7rem;
+}
+.image__div {
+  width: 100%;
+  height: 100%;
+  background-image: linear-gradient(
+      to right bottom,
+      rgba(184, 195, 217, 0.35),
+      rgba(187, 195, 217, 0.35)
+    ),
+    url(car.jpg);
+  background-size: cover;
+  background-position: center;
+  border-top-left-radius: 0rem; /* optional styling */
+  border-top-right-radius: 1rem;
+  border-bottom-left-radius: 0rem;
+  border-bottom-right-radius: 1rem;
+}
+/* make image responsive inside its grid cell */
+.image__div img {
+  width: 100%; /* image fills its grid column width */
+  height: 100%; /* keeps correct aspect ratio */
+
+  background-size: cover;
+}
+
+.text__div {
+  padding: 4.8rem 6.4rem 6.4rem 6.4rem;
+  background-color: rgb(184, 195, 217, 0.4);
+  border-top-left-radius: 1rem;
+  border-top-right-radius: 0rem;
+  border-bottom-left-radius: 1rem;
+  border-bottom-right-radius: 0rem;
+}
+.header {
+  text-align: center;
+  margin-bottom: 3.2rem;
+  font-size: 4rem;
+  color: #1a1a1a;
+}
+.label {
+  display: block;
+  font-size: 1.6rem;
+  font-weight: 500;
+  margin-bottom: 1.2rem;
+  font-weight: 200;
+  color: #4a4a4a;
+}
+
+.login__form label {
+  display: block;
+  font-size: 2rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.login__form div {
+  margin-bottom: 1.5rem;
+}
+.login__form input::placeholder {
+  color: #aaa;
+}
+.login__form input,
+.login__form select {
+  width: 100%;
+  padding: 1.5rem;
+  font-size: 1.8rem;
+  font-family: inherit;
+  color: inherit;
+  border: none;
+  border-radius: 9px;
+}
+.radios {
+  display: grid;
+  grid-template-columns: repeat(2, auto); /* two side-by-side columns */
+  align-items: center;
+  justify-content: start;
+  gap: 2rem; /* horizontal spacing */
+  font-size: 1.6rem;
+  margin-top: 2rem;
+}
+
+.radios label {
+  display: grid;
+  grid-auto-flow: column; /* place radio + text in one line */
+  align-items: center;
+  gap: 0.8rem;
+  cursor: pointer;
+  color: #4a4a4a !important;
+}
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 1rem;
+}
+.btn {
+  padding: 1.5rem;
+  margin-top: 1rem;
+  border-radius: 1rem;
+  border: none;
+  font-size: 1.5rem;
+  transition: all 0.3s ease;
+  transform: translateY(0);
+}
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+}
+
+.cancel {
+  border: 1px solid green;
+  color: green;
+  background-color: transparent;
+}
+
+.submit {
+  background-color: rgba(0, 128, 0, 0.705);
+  color: white;
+}
+.submit:hover {
+  background-color: green;
+}
+/* add to signup.css */
+.message {
+  max-width: 560px;
+  margin: 18px auto 0;
+  padding: 12px 14px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+  font-size: 14px;
+}
+.message-success {
+  background: #e6fff0;
+  color: #0b6b2a;
+  border: 1px solid #b9f0c8;
+}
+.message-error {
+  background: #fff0f0;
+  color: #8a1f1f;
+  border: 1px solid #f1c2c2;
+}
+.message button {
+  background: transparent;
+  border: 0;
+  font-size: 18px;
+  cursor: pointer;
+}

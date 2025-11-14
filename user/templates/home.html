@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'home.css' %}" />
+
+    <title>Document</title>
+  </head>
+  <body>
+    {% include 'header.html'%}
+    <section class="section" id="section--3">
+      <div class="slider">
+        <div class="slide">
+          <img src="{% static '/images/car--1.jpg' %} " alt="Photo 1" />
+        </div>
+        <div class="slide">
+          <img src="{% static '/images/car--2.jpg' %}" alt="Photo 2" />
+        </div>
+        <div class="slide">
+          <img src="{% static '/images/car--3.jpg' %}" alt="Photo 3" />
+        </div>
+        <div class="slide">
+          <img src="{% static '/images/car--4.jpg' %}" alt="Photo 4" />
+        </div>
+        <button class="slider__btn slider__btn--left">&larr;</button>
+        <button class="slider__btn slider__btn--right">&rarr;</button>
+        <div class="dots"></div>
+      </div>
+    </section>
+    <script>
+      const slider = document.querySelector(".slider");
+      // slider.style.transform = `scale(0.5) translateX(-800px)`;
+      // slider.style.overflow = `hidden`;
+      const slides = document.querySelectorAll(".slide");
+      const btnRight = document.querySelector(".slider__btn--right");
+      const btnLeft = document.querySelector(".slider__btn--left");
+      const goToSlide = function (slide) {
+        slides.forEach((s, i) => {
+          // 0 100% 200% 300% 400%
+          s.style.transform = `translateX(${100 * (i - slide)}%)`;
+        });
+      };
+      const dotContainer = document.querySelector(".dots");
+      const createDot = function () {
+        slides.forEach(function (s, i) {
+          dotContainer.insertAdjacentHTML(
+            "beforeend",
+            `<button class="dots__dot" data-slide="${i}"></button>`
+          );
+        });
+      };
+
+      const activeDot = function (slide) {
+        document
+          .querySelectorAll(".dots__dot")
+          .forEach((d) => d.classList.remove("dots__dot--active"));
+        document
+          .querySelector(`.dots__dot[data-slide="${slide}"]`)
+          .classList.add("dots__dot--active");
+      };
+      goToSlide(0);
+      createDot();
+      activeDot(0);
+      let curSlide = 0;
+      let maxSlide = slides.length - 1;
+
+      const rightSlide = function () {
+        if (curSlide == maxSlide) {
+          curSlide = 0;
+        } else {
+          curSlide++;
+        }
+        //-100% 0% 100% 200%
+        goToSlide(curSlide);
+        activeDot(curSlide);
+      };
+      const leftSlide = function () {
+        if (curSlide == 0) {
+          curSlide = maxSlide;
+        } else {
+          curSlide--;
+        }
+        goToSlide(curSlide);
+        activeDot(curSlide);
+      };
+      btnRight.addEventListener("click", rightSlide);
+      btnLeft.addEventListener("click", leftSlide);
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+          e.preventDefault(); //
+        }
+        if (e.key == "ArrowRight") rightSlide();
+        if (e.key == "ArrowLeft") leftSlide();
+      });
+
+      dotContainer.addEventListener("click", function (e) {
+        if (e.target.classList.contains("dots__dot")) {
+          const curSide = Number(e.target.dataset.slide);
+          goToSlide(curSide);
+          activeDot(curSide);
+        }
+      });
+    </script>
+  </body>
+</html>

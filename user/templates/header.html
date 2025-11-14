@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Drivezy</title>
+    {% load static %}
+
+    <link rel="stylesheet" href="{% static 'header.css' %}" />
+  </head>
+
+  <body>
+    <section>
+      <header class="header">
+        <a href="#">
+          <img
+            src="{% static '/images/logo_re.png' %}"
+            alt="Drivezy logo"
+            class="logo"
+          />
+        </a>
+
+        <nav class="main-nav">
+          <ul class="main-nav-list">
+            {% if request.COOKIES.email %}
+            <li><a class="main-nav-link" href="#how">Home</a></li>
+            <li class="browse-item">
+              <select class="browse-select" onchange="browseSelect(this)">
+                <option selected disabled>Browse</option>
+                <option value="suv">SUVs</option>
+                <option value="luxury">Luxury Cars</option>
+                <option value="electric">Electric Cars</option>
+              </select>
+            </li>
+            <li><a class="main-nav-link" href="#test">About</a></li>
+            <li><a href="/user/logout/" class="btn logout">Logout</a></li>
+            {% else %}
+            <li>
+              <a href="/user/login/" class="btn login">Login</a>
+            </li>
+            <li>
+              <a href="/user/signup/" class="btn sign">Sign Up</a>
+            </li>
+            {% endif %}
+          </ul>
+        </nav>
+      </header>
+    </section>
+  </body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    {% load static %}
+
+    <link rel="stylesheet" href="{% static 'signup.css' %}" />
+  </head>
+  <body>
+    {% include 'header.html' %}
+    <!-- <--- header is here, outside main content -->
+    <main class="temp_body">
+      <div class="parent__div">
+        <div class="text__div">
+          <h1 class="header">Sign up</h1>
+          <div class="container">
+            <form class="login__form" method="post" action="/user/signup/">
+              {% csrf_token %}
+
+              <div>
+                <label for="fullname">Full name</label>
+                <input
+                  id="fullname"
+                  name="fullname"
+                  type="text"
+                  required
+                  placeholder="Your full name"
+                />
+              </div>
+
+              <div>
+                <label for="email">Email</label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  required
+                  placeholder="you@example.com"
+                />
+              </div>
+
+              <div>
+                <label for="password">Password</label>
+                <input
+                  id="password"
+                  name="password"
+                  type="password"
+                  required
+                  placeholder="At least 8 characters"
+                />
+              </div>
+
+              <div>
+                <label for="confirm">Confirm password</label>
+                <input
+                  id="confirm"
+                  name="confirm"
+                  type="password"
+                  required
+                  placeholder="Repeat password"
+                />
+              </div>
+
+              <div class="radios">
+                <label
+                  ><input type="radio" name="role" value="rent" checked /> Rent
+                  a car</label
+                >
+                <label
+                  ><input type="radio" name="role" value="owner" /> List my car
+                  for rent (owner)</label
+                >
+              </div>
+
+              <div class="actions">
+                <button type="button" class="btn cancel" id="cancelBtn">
+                  Cancel
+                </button>
+                <button type="submit" class="btn submit">Create account</button>
+              </div>
+            </form>
+          </div>
+        </div>
+        <div class="image__div"></div>
+      </div>
+    </main>
+    {% if success %}
+    <script>
+      alert("{{ success }}");
+    </script>
+    {% elif error %}
+    <script>
+      alert("{{ error }}");
+    </script>
+    {% endif %}
+  </body>
+</html>
